@@ -16,7 +16,7 @@ namespace ImagitiveCSC460UI.Services
             {
                 return null;
             }
-            return await response.Content.ReadFromJsonAsync<List<TagModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<TagModel>>();
         }
 
         public async Task<TagModel?> GetTagByNameAsync(string tagName)
@@ -26,7 +26,7 @@ namespace ImagitiveCSC460UI.Services
             {
                 return null;
             }
-            return await response.Content.ReadFromJsonAsync<TagModel?>();
+            return await response.Content.ReadFromJsonSafeAsync<TagModel?>();
         }
     }
 }

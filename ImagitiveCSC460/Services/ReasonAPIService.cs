@@ -17,7 +17,7 @@ namespace ImagitiveCSC460UI.Services
             {
                 return null;
             }
-            return await response.Content.ReadFromJsonAsync<List<ReasonModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<ReasonModel>>();
         }
         public async Task<ReasonModel?> GetReasonByIdAsync(int reasonId)
         {
@@ -26,7 +26,7 @@ namespace ImagitiveCSC460UI.Services
             {
                 return null;
             }
-            return await response.Content.ReadFromJsonAsync<ReasonModel>();
+            return await response.Content.ReadFromJsonSafeAsync<ReasonModel>();
         }
     }
 }

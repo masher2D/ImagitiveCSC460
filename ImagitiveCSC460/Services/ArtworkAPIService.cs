@@ -35,7 +35,7 @@ namespace ImagitiveCSC460UI.Services
             if (!response.IsSuccessStatusCode)
                 return null;
 
-            return await response.Content.ReadFromJsonAsync<ArtworkModel>();
+            return await response.Content.ReadFromJsonSafeAsync<ArtworkModel>();
         }
 
         public async Task<bool> RemoveArtworkAsync(int artworkId, int? reasonId)
@@ -53,7 +53,7 @@ namespace ImagitiveCSC460UI.Services
             if (!response.IsSuccessStatusCode)
                 return null;
 
-            return await response.Content.ReadFromJsonAsync<ArtworkModel>();
+            return await response.Content.ReadFromJsonSafeAsync<ArtworkModel>();
 
 
         }
@@ -65,7 +65,7 @@ namespace ImagitiveCSC460UI.Services
             if (!response.IsSuccessStatusCode)
                 return null;
 
-            return await response.Content.ReadFromJsonAsync<List<ArtworkModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<ArtworkModel>>();
         }
 
         public async Task<bool> RecordViewAsync(int artworkId)
@@ -81,7 +81,7 @@ namespace ImagitiveCSC460UI.Services
             var response = await ApiClient.Client.GetAsync($"api/artworks/user/{userId}");
             if (!response.IsSuccessStatusCode)
                 return null;
-            return await response.Content.ReadFromJsonAsync<List<ArtworkModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<ArtworkModel>>();
         }
 
         public async Task<PagedResponse<ArtworkModel>?> GetArtworksByUserAsync(int userId, int page, int pageSize)
@@ -89,7 +89,7 @@ namespace ImagitiveCSC460UI.Services
             var response = await ApiClient.Client.GetAsync($"api/artworks/user/{userId}/paged?page={page}&pageSize={pageSize}");
             if (!response.IsSuccessStatusCode)
                 return null;
-            return await response.Content.ReadFromJsonAsync<PagedResponse<ArtworkModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<PagedResponse<ArtworkModel>>();
         }
 
         public async Task<double?> GetArtistAverageRatingAsync(int userId)
@@ -97,7 +97,7 @@ namespace ImagitiveCSC460UI.Services
             var response = await ApiClient.Client.GetAsync($"api/artworks/user/{userId}/average-rating");
             if (!response.IsSuccessStatusCode)
                 return null;
-            return await response.Content.ReadFromJsonAsync<double>();
+            return await response.Content.ReadFromJsonSafeAsync<double?>();
         }
 
         public async Task<int?> GetTodaysViewsAsync(int artworkId)
@@ -105,7 +105,7 @@ namespace ImagitiveCSC460UI.Services
             var response = await ApiClient.Client.GetAsync($"api/artworks/{artworkId}/todays-views");
             if (!response.IsSuccessStatusCode)
                 return null;
-            return await response.Content.ReadFromJsonAsync<int>();
+            return await response.Content.ReadFromJsonSafeAsync<int?>();
         }
 
         public async Task<PagedResponse<ArtworkModel>?> GetFeedAsync(int page, int pageSize, string? tagFilter = null)
@@ -119,7 +119,7 @@ namespace ImagitiveCSC460UI.Services
             var response = await ApiClient.Client.GetAsync(endpoint);
             if (!response.IsSuccessStatusCode)
                 return null;
-            return await response.Content.ReadFromJsonAsync<PagedResponse<ArtworkModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<PagedResponse<ArtworkModel>>();
         }
 
         public async Task<Stream?> GetImageStreamAsync(string imageUrl)

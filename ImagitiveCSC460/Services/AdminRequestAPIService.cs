@@ -18,7 +18,7 @@ namespace ImagitiveCSC460UI.Services
             {
                 throw new Exception($"Failed to create admin request: {response.ReasonPhrase}");
             }
-            return await response.Content.ReadFromJsonAsync<AdminRequestModel>();
+            return await response.Content.ReadFromJsonSafeAsync<AdminRequestModel>();
         }
 
         public async Task<List<AdminRequestModel>?> GetAllRequestsAsync()
@@ -28,7 +28,7 @@ namespace ImagitiveCSC460UI.Services
             {
                 return null;
             }
-            return await response.Content.ReadFromJsonAsync<List<AdminRequestModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<AdminRequestModel>>();
         }
 
         public async Task<AdminRequestModel?> GetRequestByIdAsync(int requestId)
@@ -38,7 +38,7 @@ namespace ImagitiveCSC460UI.Services
             {
                 return null;
             }
-            return await response.Content.ReadFromJsonAsync<AdminRequestModel>();
+            return await response.Content.ReadFromJsonSafeAsync<AdminRequestModel>();
         }
 
         public async Task<bool> UpdateRequestStatusAsync(int requestId, string status)
@@ -54,7 +54,7 @@ namespace ImagitiveCSC460UI.Services
             {
                 return null;
             }
-            return await response.Content.ReadFromJsonAsync<List<AdminRequestModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<AdminRequestModel>>();
         }
 
         public async Task<List<AdminRequestModel>?> GetRequestsByRequesterIdAsync(int requesterId)
@@ -64,7 +64,7 @@ namespace ImagitiveCSC460UI.Services
             {
                 return null;
             }
-            return await response.Content.ReadFromJsonAsync<List<AdminRequestModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<AdminRequestModel>>();
         }
 
         public async Task<PagedResponse<AdminRequestModel>?> GetAllRequestsAsync(int pageNumber, int pageSize, string filter, string sort)
@@ -74,7 +74,7 @@ namespace ImagitiveCSC460UI.Services
             {
                 return null;
             }
-            return await response.Content.ReadFromJsonAsync<PagedResponse<AdminRequestModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<PagedResponse<AdminRequestModel>>();
         }
 
         public async Task<bool> ResolvePromoteRequestAsync(int requestId, PostAdminPromoteDecisionRequest request)

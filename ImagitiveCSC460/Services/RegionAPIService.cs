@@ -18,7 +18,7 @@ namespace ImagitiveCSC460UI.Services
                 return null;
             }
 
-            return await response.Content.ReadFromJsonAsync<List<RegionModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<RegionModel>>();
         }
 
         public async Task<RegionModel?> GetRegionByIdAsync(int regionId)
@@ -28,7 +28,7 @@ namespace ImagitiveCSC460UI.Services
             {
                 return null;
             }
-            return await response.Content.ReadFromJsonAsync<RegionModel>();
+            return await response.Content.ReadFromJsonSafeAsync<RegionModel>();
         }
     }
 }

@@ -19,7 +19,7 @@ namespace ImagitiveCSC460UI.Services
             if (!response.IsSuccessStatusCode)
                 return null;
 
-            return await response.Content.ReadFromJsonAsync<List<UserModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<UserModel>>();
         }
 
         public async Task<UserModel?> GetUserByIdAsync(int id)
@@ -30,7 +30,7 @@ namespace ImagitiveCSC460UI.Services
             if (!response.IsSuccessStatusCode)
                 return null;
 
-            return await response.Content.ReadFromJsonAsync<UserModel>();
+            return await response.Content.ReadFromJsonSafeAsync<UserModel>();
 
         }
         public async Task<bool> UpdateUserAsync(UpdateUserRequest request)
@@ -52,7 +52,7 @@ namespace ImagitiveCSC460UI.Services
             var response = await ApiClient.Client.GetAsync($"api/users/username/{username}");
             if (!response.IsSuccessStatusCode)
                 return null;
-            return await response.Content.ReadFromJsonAsync<UserModel>();
+            return await response.Content.ReadFromJsonSafeAsync<UserModel>();
         }
 
         public async Task<bool> AddUserRole(string role)

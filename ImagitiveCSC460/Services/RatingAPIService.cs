@@ -15,7 +15,7 @@ public class RatingAPIService
             throw new Exception("Failed to post rating.");
         }
 
-        var payload = await response.Content.ReadFromJsonAsync<PostRatingResponse>();
+        var payload = await response.Content.ReadFromJsonSafeAsync<PostRatingResponse>();
         return payload ?? new PostRatingResponse { Success = false, ErrorMessage = "Failed to parse rating response." };
     }
 
@@ -29,7 +29,7 @@ public class RatingAPIService
             return null;
         }
 
-        return await response.Content.ReadFromJsonAsync<double>();
+        return await response.Content.ReadFromJsonSafeAsync<double?>();
     }
 
     public async Task<RatingModel?> GetUserRatingAsync(int artworkId)
@@ -40,7 +40,7 @@ public class RatingAPIService
         {
             return null;
         }
-        return await response.Content.ReadFromJsonAsync<RatingModel>();
+        return await response.Content.ReadFromJsonSafeAsync<RatingModel>();
     }
 
     public async Task<PostRatingResponse> UpdateRatingAsync(PostRatingRequest request)
@@ -55,7 +55,7 @@ public class RatingAPIService
             };
         }
 
-        var payload = await response.Content.ReadFromJsonAsync<PostRatingResponse>();
+        var payload = await response.Content.ReadFromJsonSafeAsync<PostRatingResponse>();
         return payload ?? new PostRatingResponse { Success = false, ErrorMessage = "Failed to parse rating response." };
     }
 }

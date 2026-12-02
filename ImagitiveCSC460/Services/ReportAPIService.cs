@@ -18,7 +18,7 @@ namespace ImagitiveCSC460UI.Services
             if (!response.IsSuccessStatusCode)
                 return null;
 
-            return await response.Content.ReadFromJsonAsync<List<ReportModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<ReportModel>>();
         }
 
         public async Task<ReportModel?> GetReportByIdAsync(int id)
@@ -29,7 +29,7 @@ namespace ImagitiveCSC460UI.Services
             if (!response.IsSuccessStatusCode)
                 return null;
 
-            return await response.Content.ReadFromJsonAsync<ReportModel>();
+            return await response.Content.ReadFromJsonSafeAsync<ReportModel>();
 
         }
 
@@ -42,7 +42,7 @@ namespace ImagitiveCSC460UI.Services
                 return null;
             }
 
-            return await response.Content.ReadFromJsonAsync<ReportModel>();
+            return await response.Content.ReadFromJsonSafeAsync<ReportModel>();
 
         }
 
@@ -59,7 +59,7 @@ namespace ImagitiveCSC460UI.Services
             if (!response.IsSuccessStatusCode)
                 return null;
 
-            return await response.Content.ReadFromJsonAsync<List<ReportModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<ReportModel>>();
         }
 
         public async Task<List<ReportModel>?> GetReportsByArtworkIdAsync(int artworkId)
@@ -68,7 +68,7 @@ namespace ImagitiveCSC460UI.Services
             if (!response.IsSuccessStatusCode)
                 return null;
 
-            return await response.Content.ReadFromJsonAsync<List<ReportModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<ReportModel>>();
         }
 
         public async Task<List<ReportModel>?> GetReportsByStatusAsync(string status)
@@ -76,7 +76,7 @@ namespace ImagitiveCSC460UI.Services
             var response = await ApiClient.Client.GetAsync($"api/reports/status/{status}");
             if (!response.IsSuccessStatusCode)
                 return null;
-            return await response.Content.ReadFromJsonAsync<List<ReportModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<ReportModel>>();
 
         }
 
@@ -85,7 +85,7 @@ namespace ImagitiveCSC460UI.Services
             var response = await ApiClient.Client.GetAsync($"api/reports/reporter/{reporterId}");
             if (!response.IsSuccessStatusCode)
                 return null;
-            return await response.Content.ReadFromJsonAsync<List<ReportModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<List<ReportModel>>();
         }
 
         public async Task<PagedResponse<ReportModel>?> GetAllReportsAsync(int pageNumber, int pageSize, string filter, string sort)
@@ -95,7 +95,7 @@ namespace ImagitiveCSC460UI.Services
             if (!response.IsSuccessStatusCode)
                 return null;
 
-            return await response.Content.ReadFromJsonAsync<PagedResponse<ReportModel>>();
+            return await response.Content.ReadFromJsonSafeAsync<PagedResponse<ReportModel>>();
         }
 
         public async Task<bool> ResolveReportAsync(int id, PostAdminReportDecisionRequest request)

@@ -2,6 +2,7 @@
 using ImagitiveLibrary.Core.Requests;
 using ImagitiveLibrary.Core.Responses;
 using System.Net.Http.Json;
+using System.Text.Json;
 
 
 namespace ImagitiveUI.Services;
@@ -14,15 +15,30 @@ public class AuthAPIService
 
         if (!response.IsSuccessStatusCode)
         {
-            var error = await response.Content.ReadFromJsonAsync<ErrorResponse>();
-            if (error == null)
+            ErrorResponse? error = null;
+            try
             {
-                return new LogInResponse { Success = false, Message = "An unknown error occurred." };
+                error = await response.Content.ReadFromJsonAsync<ErrorResponse>();
             }
-            return new LogInResponse { Success = false, Message = error.Message };
+            catch (JsonException)
+            {
+            }
+
+            return new LogInResponse
+            {
+                Success = false,
+                Message = string.IsNullOrWhiteSpace(error?.Message) ? "An unknown error occurred." : error.Message
+            };
         }
 
-        return await response.Content.ReadFromJsonAsync<LogInResponse>();
+        try
+        {
+            return await response.Content.ReadFromJsonAsync<LogInResponse>();
+        }
+        catch (JsonException)
+        {
+            return new LogInResponse { Success = false, Message = "Received an invalid login response." };
+        }
     }
 
     public async Task<(UserModel? User, string? Error)> SignupAsync(SignupRequest request)
@@ -31,12 +47,26 @@ public class AuthAPIService
 
         if (!response.IsSuccessStatusCode)
         {
-            var error = await response.Content.ReadFromJsonAsync<ErrorResponse>();
+            ErrorResponse? error = null;
+            try
+            {
+                error = await response.Content.ReadFromJsonAsync<ErrorResponse>();
+            }
+            catch (JsonException)
+            {
+            }
 
-            return (null, error?.Message);
+            return (null, string.IsNullOrWhiteSpace(error?.Message) ? "An unknown error occurred." : error.Message);
         }
 
+        try
+        {
             return (await response.Content.ReadFromJsonAsync<UserModel>(), null);
+        }
+        catch (JsonException)
+        {
+            return (null, "Received an invalid signup response.");
+        }
     }
 
     public async Task<bool> UpdatePasswordAsync(UpdatePasswordRequest request)
