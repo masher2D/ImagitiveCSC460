@@ -26,12 +26,14 @@ namespace ImagitiveCSC460UI.Forms
 
         private bool isLoggingOut = false;
         private bool isIgnoringCloseEvent = false;
+        private bool isHandlingUnauthorizedLogout = false;
 
 
         public MainDashboard(LoginForm loginForm)
         {
             InitializeComponent();
             this.loginForm = loginForm;
+            ApiClient.UnauthorizedResponseReceived += HandleUnauthorizedResponse;
         }
 
         private void textBox2_TextChanged(object sender, EventArgs e)
@@ -134,9 +136,47 @@ namespace ImagitiveCSC460UI.Forms
             base.OnFormClosing(e);
         }
 
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            ApiClient.UnauthorizedResponseReceived -= HandleUnauthorizedResponse;
+            base.OnFormClosed(e);
+        }
+
         private void viewerDashboardInstance1_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void HandleUnauthorizedResponse()
+        {
+            if (IsDisposed || Disposing)
+            {
+                return;
+            }
+
+            if (InvokeRequired)
+            {
+                BeginInvoke(new Action(HandleUnauthorizedResponse));
+                return;
+            }
+
+            if (isLoggingOut || isHandlingUnauthorizedLogout)
+            {
+                return;
+            }
+
+            isHandlingUnauthorizedLogout = true;
+            isIgnoringCloseEvent = true;
+            isLoggingOut = true;
+            ClearSession();
+
+            MessageBox.Show(
+                "Your session has expired. Please log in again.",
+                "Session Expired",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+
+            Close();
         }
 
         private async void addRoleBtn_Click(object sender, EventArgs e)

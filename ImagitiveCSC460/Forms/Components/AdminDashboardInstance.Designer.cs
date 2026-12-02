@@ -317,7 +317,7 @@
             // 
             sortBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             sortBox1.FormattingEnabled = true;
-            sortBox1.Items.AddRange(new object[] { "Newest to Oldest", "Oldest to Newest", "Reason (A-Z)", "Reason (Z-A)" });
+            sortBox1.Items.AddRange(new object[] { "Newest to Oldest", "Oldest to Newest" });
             sortBox1.Location = new Point(254, 52);
             sortBox1.Name = "sortBox1";
             sortBox1.Size = new Size(242, 40);

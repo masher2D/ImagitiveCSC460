@@ -425,6 +425,10 @@ namespace ImagitiveCSC460UI.Forms.Components
                 if (selectedReport.Status == "Unresolved")
                 {
                     await _reportService.UpdateReportStatusAsync(selectedReportId, new UpdateReportStatusRequest { NewStatus = "UnderReview" });
+                } else if(selectedReport.Status == "UnderReview")
+                {
+                    MessageBox.Show("This report is already under review. It cannot be handled by another admin.");
+                    return;
                 }
                 try
                 {
@@ -439,7 +443,7 @@ namespace ImagitiveCSC460UI.Forms.Components
                 }
                 finally
                 {
-                    if (!success && selectedReport != null && selectedReport.Status == "UnderReview")
+                    if (!success && selectedReport != null && (selectedReport.Status == "UnderReview" || selectedReport.Status == "Unresolved"))
                     {
                         await _reportService.UpdateReportStatusAsync(selectedReport.ReportId, new UpdateReportStatusRequest
                         {

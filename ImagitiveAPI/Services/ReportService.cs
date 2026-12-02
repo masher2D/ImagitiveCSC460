@@ -280,12 +280,6 @@ namespace ImagitiveAPI.Services
                     case "oldest to newest":
                         query = query.OrderBy(r => r.ReportedAt);
                         break;
-                    case "reason: a-z":
-                        query = query.OrderBy(r => r.ReasonId);
-                        break;
-                    case "reason: z-a":
-                        query = query.OrderByDescending(r => r.ReasonId);
-                        break;
                     default:
                         throw new ArgumentException("Invalid sort value. Valid values are: newest to oldest, oldest to newest, reason: a-z, reason: z-a.");
                 }
